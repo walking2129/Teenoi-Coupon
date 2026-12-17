@@ -101,7 +101,22 @@ html,body { margin:0; width:100%; height:100%; overflow:hidden; background:#f3f3
     </div>
     <button id="usedButton" type="button" aria-label="ปัดขวาเมื่อใช้แล้ว">ปัดขวาเมื่อใช้แล้ว</button>
 
-    <img id="dqTermsImage" class="terms-image" alt="เงื่อนไขการใช้งาน Dairy Queen">
+    <div id="terms" lang="th">
+      <div class="terms-section">
+        <h2>เงื่อนไขการใช้งาน</h2>
+        <ol>
+          <li>สาขาที่เข้าร่วม: ทุกสาขา ยกเว้นสาขาเซ็นทรัล เฟสติวัล สมุย, จังซีลอน, เกาะเต่า, เขาหลัก, สยามพารากอน, เซ็นทรัลเวิลด์, ร้านทรัค, เดลิเวอรี่ และสาขา SSP สนามบินทุกแห่ง</li>
+          <li>การรับสิทธิ์: แสดงบาร์โค้ดบนคูปอง หรือผ่านช่องทางออนไลน์ต่อพนักงานเพื่อรับสิทธิ์</li>
+          <li>คูปองไม่สามารถแลกเปลี่ยนหรือทอนเป็นเงินสดได้ ไม่ว่ากรณีใด ๆ</li>
+          <li>คูปองไม่สามารถใช้ร่วมกับโปรโมชั่นหรือรายการส่งเสริมการขายอื่น ๆ ได้</li>
+          <li>ขอสงวนสิทธิ์เฉพาะสินค้า Dairy Queen เท่านั้น</li>
+          <li>จำกัดการใช้คูปอง 1 ใบ ต่อ 1 ใบเสร็จ</li>
+          <li>งดรับสิทธิ์จากการถ่ายภาพหน้าจอโทรศัพท์มือถือ</li>
+          <li>กรุณาแจ้งสิทธิ์การใช้คูปองแก่พนักงานก่อนเข้ารับบริการ เพื่อรับสิทธิ์</li>
+          <li>บริษัทฯ ขอสงวนสิทธิ์ในการเปลี่ยนแปลงโปรโมชั่น โดยมิต้องแจ้งให้ทราบล่วงหน้า</li>
+        </ol>
+      </div>
+    </div>
   </div>
 </section>
 </div>
@@ -144,13 +159,8 @@ html,body { margin:0; width:100%; height:100%; overflow:hidden; background:#f3f3
     }));
     return 'data:image/webp;base64,'+items.join('');
   }
-  const [header,terms]=await Promise.all([
-    readParts(['header.b64']),
-    readParts(['terms-0.b64','terms-1.b64','terms-2.b64','terms-3.b64','terms-4.b64'])
-  ]);
+  const header=await readParts(['header.b64']);
   document.querySelectorAll('img[src*="DairyQueen/Master/header.webp"]').forEach(img=>{img.src=header;});
-  const termsImage=document.getElementById('dqTermsImage');
-  if(termsImage) termsImage.src=terms;
 })().catch(error=>console.error('Dairy Queen original images failed to load:',error));
 </script>
 
