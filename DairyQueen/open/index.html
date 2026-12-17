@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>e-Coupon เงินสด Dairy Queen's</title>
-<meta name="description" content="คูปองเงินสด Dairy Queen's กดลิงก์เพื่อเปิด e-Coupon และแสดงบาร์โค้ดบนโทรศัพท์มือถือ">
+<title>E-Discount Voucher Dairy Queen 30 บาท</title>
+<meta name="description" content="คูปองเงินสด Dairy Queen กดลิงก์เพื่อเปิด e-Coupon และแสดงบาร์โค้ดบนโทรศัพท์มือถือ">
 <meta name="theme-color" content="#cf1728">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Dairy Queen's">
-<meta property="og:title" content="e-Coupon เงินสด Dairy Queen's">
-<meta property="og:description" content="คูปองเงินสด Dairy Queen's กดลิงก์เพื่อเปิด e-Coupon และแสดงบาร์โค้ดบนโทรศัพท์มือถือ">
+<meta property="og:site_name" content="Dairy Queen">
+<meta property="og:title" content="E-Discount Voucher Dairy Queen 30 บาท">
+<meta property="og:description" content="คูปองเงินสด Dairy Queen กดลิงก์เพื่อเปิด e-Coupon และแสดงบาร์โค้ดบนโทรศัพท์มือถือ">
 <meta property="og:locale" content="th_TH">
 <style>
 *{box-sizing:border-box}
@@ -20,7 +20,7 @@ p{font-size:15px;line-height:1.6;margin:0;color:#555}
 </style>
 </head>
 <body>
-<main><h1 id="heading">กำลังเปิด e-Coupon เงินสด Dairy Queen's</h1><p id="message">กำลังเตรียมบาร์โค้ดคูปอง กรุณารอสักครู่</p></main>
+<main><h1 id="heading">กำลังเปิด E-Discount Voucher Dairy Queen 30 บาท</h1><p id="message">กำลังเตรียมบาร์โค้ดคูปอง กรุณารอสักครู่</p></main>
 <script>
 (async function(){
 'use strict';
@@ -60,8 +60,8 @@ async function openCoupon(){
  const parsed=new DOMParser().parseFromString(await response.text(),'text/html');
  const codeEl=parsed.getElementById('code'),barcode=parsed.getElementById('barcode');
  if(!codeEl||!barcode)throw new Error('แม่แบบไม่มีช่องรหัสหรือบาร์โค้ด');
- codeEl.textContent=code;barcode.alt="Dairy Queen's Code 128-B barcode "+code;
- parsed.title="e-Coupon Dairy Queen's 100 bath — "+code;
+ codeEl.textContent=code;barcode.alt="Dairy Queen Code 128-B barcode "+code;
+ parsed.title="E-Discount Voucher Dairy Queen 30 baht — "+code;
  const couponScript=[...parsed.scripts].find(s=>s.textContent.includes('COUPON_KEY'));
  if(!couponScript)throw new Error('ไม่พบระบบสถานะ USED ในแม่แบบ');
  couponScript.textContent=couponScript.textContent.replace(/const COUPON_KEY\s*=\s*['"][^'"]+['"];?/, "const COUPON_KEY="+JSON.stringify('dairyqueen_'+code+'_used_v1')+';');
