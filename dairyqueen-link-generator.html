@@ -32,6 +32,7 @@ h2{font-size:18px;margin:0 0 12px}
 .empty{color:#777;font-size:14px}
 .row-actions{display:flex;gap:6px;align-items:center}
 .open{color:#c8192c;text-decoration:none;font-size:12px;font-weight:700;padding:6px 4px}
+ .delete{background:#fde8e8;color:#9d1c1c}
 @media(max-width:450px){body{padding:8px}header{padding:18px 16px}section{padding:16px}.row{grid-template-columns:minmax(0,1fr) auto}h1{font-size:21px}.row-actions{flex-direction:column;align-items:stretch}}
 </style>
 </head>
@@ -86,7 +87,9 @@ function render(){
   const open=document.createElement('a');open.className='open';open.href=r.url;open.target='_blank';open.rel='noopener';open.textContent='เปิด';
   const copy=document.createElement('button');copy.className='secondary small';copy.textContent='คัดลอก';
   copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(r.url);status.textContent='คัดลอกลิงก์ '+r.code+' แล้ว'}catch(e){status.textContent='คัดลอกไม่สำเร็จ กรุณากดค้างที่ลิงก์เพื่อคัดลอก'}});
-  actions.append(open,copy);wrap.append(left,actions);list.append(wrap);
+  const remove=document.createElement('button');remove.className='secondary small delete';remove.textContent='ลบ';
+  remove.addEventListener('click',()=>{if(!confirm('ลบรหัส '+r.code+' ออกจากประวัติหรือไม่? ลิงก์คูปองเดิมยังเปิดใช้งานได้'))return;rows=rows.filter(x=>x.code!==r.code);save();render();status.textContent='ลบรายการ '+r.code+' ออกจากประวัติแล้ว · ลิงก์เดิมยังเปิดใช้งานได้'});
+  actions.append(open,copy,remove);wrap.append(left,actions);list.append(wrap);
  });
 }
 document.getElementById('make').addEventListener('click',async()=>{
