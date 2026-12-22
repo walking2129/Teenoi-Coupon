@@ -20,7 +20,7 @@ button:disabled{opacity:.45;cursor:wait}
 .status{font-size:13px;color:#596571;margin-top:10px;min-height:20px}
 .results{display:grid;gap:10px}.item{border:1px solid #dfe5eb;border-radius:12px;padding:12px;overflow-wrap:anywhere}
 .row{display:flex;align-items:center;gap:8px;justify-content:space-between}.code{font-weight:800}.pill{font-size:12px;padding:3px 8px;border-radius:99px;background:#e5f5ea;color:#176637}
-.missing .pill{background:#fff2d6;color:#805600}.url{font-size:13px;line-height:1.45;margin:8px 0;word-break:break-all}.item button{font-size:13px}
+.missing .pill{background:#fff2d6;color:#805600}.url{font-size:13px;line-height:1.45;margin:8px 0;word-break:break-all}.item button{font-size:13px}.delete{background:#fde8e8;color:#9d1c1c;margin-left:6px}
 .note{background:#f5f7f9;border-radius:10px;padding:11px;font-size:13px;color:#596571;line-height:1.5}
 a{color:#135b86}
 </style>
@@ -73,7 +73,9 @@ function makeItem(code,url,found){
  }else{
   const note=document.createElement('div');note.className='url';note.textContent='ยังไม่พบไฟล์ '+code+'/'+$('variant').value+'/index.html ในเว็บไซต์ จึงยังไม่สร้างลิงก์ที่อ้างว่าใช้งานได้';box.append(note);
  }
- results.append(box);if(found)validUrls.push(url);
+ const remove=document.createElement('button');remove.className='delete';remove.textContent='ลบรายการ';
+ remove.addEventListener('click',()=>{if(!confirm('ลบผลลัพธ์รหัส '+code+' ออกจากรายการนี้หรือไม่?'))return;box.remove();validUrls=validUrls.filter(item=>item!==url);status.textContent='ลบผลลัพธ์ '+code+' แล้ว';if(!results.children.length){const empty=document.createElement('div');empty.className='note';empty.textContent='ไม่มีผลลัพธ์ที่แสดงอยู่';results.append(empty)}});
+ box.append(remove);results.append(box);if(found)validUrls.push(url);
 }
 run.addEventListener('click',async()=>{
  const codes=Array.from(new Set($('codes').value.split(/[\n,;]+/).map(cleanCode).filter(Boolean)));
